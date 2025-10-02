@@ -1,0 +1,14 @@
+{
+  "name": "weather-app",
+  "version": "1.0.0",
+  "description": "![Design preview for the Weather app coding challenge](./preview.jpg)",
+  "license": "ISC",
+  "author": "",
+  "scripts": {
+    "start": "npx parcel index.html",
+    "build": "npx parcel build index.html "
+  },
+  "dependencies": {
+    "geocoder": "^0.2.3"
+  }
+}

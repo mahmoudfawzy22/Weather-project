@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <title>Frontend Mentor | Weather app</title>
+
+    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+    <style>
+      .attribution {
+        font-size: 11px;
+        text-align: center;
+      }
+      .attribution a {
+        color: hsl(228, 45%, 44%);
+      }
+    </style>
+    <script src="./src/controller.js" type="module"></script>
+  </head>
+  <body>
+    <a href="#main" class="visually-hidden">Skip to main content</a>
+
+    <header class="wrapper header">
+      <div class="header__wrapper">
+        <a href="/" class="header__home-link">
+          <img
+            class="header__logo"
+            src="assets/images/logo.svg"
+            alt="Weather Now Home"
+            width="197"
+            height="40"
+          />
+        </a>
+        <select class="header__dropdown" ="units" id="units">
+          <option value="">Units</option>
+        </select>
+      </div>
+    </header>
+
+    <main id="main" class="main wrapper">
+      <div class="dashboard">
+        <section class="hero">
+          <div class="hero__content">
+            <h1 class="hero__title">How's the sky looking today?</h1>
+
+            <form class="hero__search">
+              <input
+                type="text"
+                class="hero__textbox"
+                placeholder="Search for a place..."
+              />
+              <button class="hero__button" type="submit">Search</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="current">
+          <h2 class="visually-hidden">Current location Temperature</h2>
+          <div class="current__weather">
+            <div class="current__location">
+              <h2 class="current__location-city"></h2>
+              <p class="current__location-date"></p>
+            </div>
+            <div class="current__temp">
+              <p class="current__temp-value"><span></span></p>
+            </div>
+          </div>
+
+          <div class="current-details">
+            <div id="feelLike" class="current-details__item block">
+              <p class="current-details__item-title">Feels like</p>
+              <p class="current-details__item-value">_</p>
+            </div>
+            <div id="humidity" class="current-details__item block">
+              <p class="current-details__item-title">Humidity</p>
+              <p class="current-details__item-value">_</p>
+            </div>
+            <div id="wind" class="current-details__item block">
+              <p class="current-details__item-title">Wind</p>
+              <p class="current-details__item-value">_</p>
+            </div>
+            <div id="precipitation" class="current-details__item block">
+              <p class="current-details__item-title">Precipitation</p>
+              <p class="current-details__item-value">_</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="daily">
+          <h2 class="daily__title">Daily forecast</h2>
+          <div class="daily__list">
+            <div class="daily__item">
+              <p class="daily__day"></p>
+              <div class="daily__icon"></div>
+              <div class="daily__temp">
+                <p class="daily__temp--high"></p>
+                <p class="daily__temp--low"></p>
+              </div>
+            </div>
+
+            <div class="daily__item">
+              <p class="daily__day"></p>
+              <div class="daily__icon"></div>
+              <div class="daily__temp">
+                <p class="daily__temp--high"></p>
+                <p class="daily__temp--low"></p>
+              </div>
+            </div>
+
+            <div class="daily__item">
+              <p class="daily__day"></p>
+              <div class="daily__icon"></div>
+              <div class="daily__temp">
+                <p class="daily__temp--high"></p>
+                <p class="daily__temp--low"></p>
+              </div>
+            </div>
+
+            <div class="daily__item">
+              <p class="daily__day"></p>
+              <div class="daily__icon"></div>
+              <div class="daily__temp">
+                <p class="daily__temp--high"></p>
+                <p class="daily__temp--low"></p>
+              </div>
+            </div>
+
+            <div class="daily__item">
+              <p class="daily__day"></p>
+              <div class="daily__icon"></div>
+              <div class="daily__temp">
+                <p class="daily__temp--high"></p>
+                <p class="daily__temp--low"></p>
+              </div>
+            </div>
+
+            <div class="daily__item">
+              <p class="daily__day"></p>
+              <div class="daily__icon"></div>
+              <div class="daily__temp">
+                <p class="daily__temp--high"></p>
+                <p class="daily__temp--low"></p>
+              </div>
+            </div>
+
+            <div class="daily__item">
+              <p class="daily__day"></p>
+              <div class="daily__icon"></div>
+              <div class="daily__temp">
+                <p class="daily__temp--high"></p>
+                <p class="daily__temp--low"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="hourly">
+          <div class="hourly__content">
+            <div class="hourly__header">
+              <h2 class="hourly__title">Hourly forecast</h2>
+              <select name="day" id="day" class="hourly__select">
+                <option value="_">_</option>
+                <option value="Sunday">Sunday</option>
+                <option value="Monday">Monday</option>
+                <option value="Tuesday">Tuesday</option>
+                <option value="Wednesday">Wednesday</option>
+                <option value="Thursday">Thursday</option>
+                <option value="Friday">Friday</option>
+                <option value="Saturday">Saturday</option>
+              </select>
+            </div>
+
+            <div class="hourly__list">
+              <div class="hourly__item">
+                <div class="hourly__time">
+                  <div class="hourly__time-icon"></div>
+                  <p class="hourly__time-value"></p>
+                </div>
+                <p class="hourly__temp"></p>
+              </div>
+
+              <div class="hourly__item">
+                <div class="hourly__time">
+                  <div class="hourly__time-icon"></div>
+                  <p class="hourly__time-value"></p>
+                </div>
+                <p class="hourly__temp"></p>
+              </div>
+
+              <div class="hourly__item">
+                <div class="hourly__time">
+                  <div class="hourly__time-icon"></div>
+                  <p class="hourly__time-value"></p>
+                </div>
+                <p class="hourly__temp"></p>
+              </div>
+
+              <div class="hourly__item">
+                <div class="hourly__time">
+                  <div class="hourly__time-icon"></div>
+                  <p class="hourly__time-value"></p>
+                </div>
+                <p class="hourly__temp"></p>
+              </div>
+
+              <div class="hourly__item">
+                <div class="hourly__time">
+                  <div class="hourly__time-icon"></div>
+                  <p class="hourly__time-value"></p>
+                </div>
+                <p class="hourly__temp"></p>
+              </div>
+
+              <div class="hourly__item">
+                <div class="hourly__time">
+                  <div class="hourly__time-icon"></div>
+                  <p class="hourly__time-value"></p>
+                </div>
+                <p class="hourly__temp"></p>
+              </div>
+
+              <div class="hourly__item">
+                <div class="hourly__time">
+                  <div class="hourly__time-icon"></div>
+                  <p class="hourly__time-value"></p>
+                </div>
+                <p class="hourly__temp"></p>
+              </div>
+
+              <div class="hourly__item">
+                <div class="hourly__time">
+                  <div class="hourly__time-icon"></div>
+                  <p class="hourly__time-value"></p>
+                </div>
+                <p class="hourly__temp"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <!-- Units
+
+  Switch to Imperial/Metric
+
+  Temperature
+
+  Celsius (°C)
+  Fahrenheit (°F)
+
+  Wind Speed
+
+  km/h
+  mph
+
+  Precipitation
+
+  Millimeters (mm)
+  Inches (in)
+
+  How's the sky looking today?
+
+  Search for a city, e.g., New York
+  Search
+
+  Feels like
+  Insert temperature here
+
+  Humidity
+  Insert humidity here
+
+  Wind
+  Insert wind here   
+  
+  Precipitation
+  Insert precipitation here
+
+  Daily forecast
+  Insert daily forecast for the next 7 days here
+
+  Hourly forecast
+  Insert hourly forecast for the selected day here -->
+
+    <div class="attribution">
+      Challenge by
+      <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+      Coded by <a href="#">Your Name Here</a>.
+    </div>
+  </body>
+</html>
